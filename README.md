@@ -2,7 +2,8 @@
 
 **ExpenseFlow** is a full-stack **MERN** (MongoDB, Express.js, React.js, Node.js) web application for recording personal income and expenses, organizing transactions into default and custom categories, tracking monthly category budgets, and visualizing cash flow in real time.
 
-> **Live Demo:** _Not deployed yet — run locally using the instructions below or deploy the `client/` static build and `server/` API._
+> **Repository:** <https://github.com/Tejesh1110/expenseflow>  
+> **Live Demo:** _No live hosted deployment is configured yet — run locally using the instructions below._
 
 ---
 
@@ -105,6 +106,7 @@ expenseflow/
 │   └── vitest.config.js
 ├── .gitignore
 ├── .vscode/extensions.json
+├── screenshots/            # Application workflow screenshots
 ├── LICENSE
 ├── package.json
 └── README.md
@@ -150,7 +152,22 @@ All protected routes require `Authorization: Bearer <token>`.
 
 Run `npm run dev`, then open `http://127.0.0.1:5173/`. For a populated demo, configure a persistent MongoDB URI and run `npm --prefix server run seed`; the in-memory database starts empty, so register a user and add transactions when using that option.
 
+The screenshots below were captured in a clean browser session using synthetic demo data:
+
+### Account Registration
 ![ExpenseFlow account registration screen](screenshots/registration.png)
+
+### Financial Dashboard (KPIs & Overview)
+![ExpenseFlow financial dashboard KPI summary](screenshots/dashboard.png)
+
+### Dashboard Charts & Budget Progress
+![ExpenseFlow monthly cash flow and category expense charts](screenshots/dashboard-charts.png)
+
+### Transactions List & Filtering
+![ExpenseFlow transactions management table and filters](screenshots/transactions.png)
+
+### Monthly Budgets & Over-Budget Warnings
+![ExpenseFlow monthly budgets and progress bars](screenshots/budgets.png)
 
 ---
 
@@ -267,24 +284,26 @@ This creates a demo user with sample transactions and budgets:
 
 ## AI Development Experience (Code0 VS Code Extension)
 
-> **Important before submission:** Frigga Cloud Labs requires using the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) inside VS Code and documenting **3–5 real activities** that you personally performed and verified. Do not leave placeholder text here—open this project in VS Code, install `frigga.code0`, run 3–5 genuine review/refactor/test/debugging tasks with Code0, verify every suggestion against the codebase and tests, and fill in the log below.
+> **Outstanding before final submission:** Frigga Cloud Labs requires using the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) (`frigga.code0`, installed locally as CodeZero AI IDE) inside VS Code and documenting **3–5 real activities** personally performed and verified by the author. Because Code0 is an interactive VS Code editor extension without a standalone CLI, those 3–5 interactive VS Code tasks have not yet been executed and must be completed directly in VS Code before submitting.
 
 ### 3–5 Specific Code0 Activities
 
 | # | Activity | Code0 Prompt / Objective | Code0 Assistance | Independent Verification | Outcome |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | _Pending_ | _Run Code0 in VS Code (e.g. review `server/src/controllers/transactionController.js` edge cases)_ | _Record Code0's suggestion_ | _Record tests/checks you ran_ | _Record final change_ |
-| 2 | _Pending_ | _Run Code0 in VS Code (e.g. review `client/src/pages/DashboardPage.jsx` responsiveness/charts)_ | _Record Code0's suggestion_ | _Record tests/checks you ran_ | _Record final change_ |
-| 3 | _Pending_ | _Run Code0 in VS Code (e.g. add or refine a test case in `server/tests/` or `client/src/test/`)_ | _Record Code0's suggestion_ | _Record tests/checks you ran_ | _Record final change_ |
+| 1 | _Pending in VS Code_ | _Run Code0 in VS Code (e.g. review `server/src/controllers/transactionController.js` edge cases)_ | _Record Code0's actual suggestion_ | _Record tests/checks independently run_ | _Record final change_ |
+| 2 | _Pending in VS Code_ | _Run Code0 in VS Code (e.g. review `client/src/pages/DashboardPage.jsx` responsiveness/charts)_ | _Record Code0's actual suggestion_ | _Record tests/checks independently run_ | _Record final change_ |
+| 3 | _Pending in VS Code_ | _Run Code0 in VS Code (e.g. add or refine a test case in `server/tests/` or `client/src/test/`)_ | _Record Code0's actual suggestion_ | _Record tests/checks independently run_ | _Record final change_ |
 
 ---
 
 ## Known Limitations
 
+- **No live hosted deployment:** The application is verified locally (`127.0.0.1:5173` frontend + `127.0.0.1:5000` API) and is not currently deployed to an external cloud host.
 - **Rollup WASM override for Windows Application Control:** Both `client/package.json` and `server/package.json` override `rollup` to `@rollup/wasm-node@4.71.1` because Windows Application Control blocked the unsigned native `@rollup/rollup-win32-x64-msvc` binary during local builds/tests.
+- **Frontend bundle size warning:** Including `recharts` produces a ~718 kB single JS chunk in Vite (`vite build` chunk-size warning); route-based code splitting with `React.lazy` can reduce initial load size.
 - **No automated recurring cron execution:** Transactions support an `isRecurring` flag for tracking and filtering, but automatic scheduled creation of future recurring transactions is not implemented.
-- **Frontend bundle size:** Including `recharts` produces a ~718 kB single JS chunk in Vite; route-based code splitting with `React.lazy` can reduce initial load size.
 - **JWT stateless logout:** Logging out removes the token client-side; server-side token blocklisting is not implemented (tokens expire according to `JWT_EXPIRES_IN`).
+- **Outstanding submission items:** Complete and log 3–5 real `frigga.code0` activities inside VS Code above, and optionally deploy to a public host if a live demo URL is desired.
 
 ---
 
