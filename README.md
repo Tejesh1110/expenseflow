@@ -148,7 +148,9 @@ All protected routes require `Authorization: Bearer <token>`.
 
 ## Screenshots / Demonstration
 
-> **Note:** Capture screenshots or a short screen recording after starting the app locally (`npm run dev`) and seeding sample data (`npm --prefix server run seed`), then add them here before submitting.
+Run `npm run dev`, then open `http://127.0.0.1:5173/`. For a populated demo, configure a persistent MongoDB URI and run `npm --prefix server run seed`; the in-memory database starts empty, so register a user and add transactions when using that option.
+
+![ExpenseFlow account registration screen](screenshots/registration.png)
 
 ---
 
@@ -181,12 +183,12 @@ MONGODB_URI=mongodb://127.0.0.1:27017/expenseflow
 USE_MEMORY_DB=false
 JWT_SECRET=replace-with-a-strong-random-secret-at-least-32-chars
 JWT_EXPIRES_IN=7d
-CLIENT_URL=http://localhost:5173
+CLIENT_URL=http://127.0.0.1:5173,http://localhost:5173
 ```
 
 ### `client/.env` (from `client/.env.example`)
 ```env
-VITE_API_URL=http://localhost:5000/api
+VITE_API_URL=http://127.0.0.1:5000/api
 ```
 
 ---

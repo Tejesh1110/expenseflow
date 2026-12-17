@@ -19,7 +19,7 @@ const env = {
       ? 'expenseflow-test-jwt-secret-key-32-chars-min'
       : 'expenseflow-dev-jwt-secret-change-in-prod'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
-  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
+  clientUrl: process.env.CLIENT_URL || 'http://127.0.0.1:5173,http://localhost:5173',
 };
 
 export default env;
